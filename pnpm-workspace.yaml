@@ -1,0 +1,4 @@
+# NOTE: インストール時のスクリプトは無くても動くため実行しない
+allowBuilds:
+  esbuild: false
+  workerd: false
