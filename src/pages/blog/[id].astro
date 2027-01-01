@@ -23,9 +23,7 @@ const formattedDate = formatFullDate(post.data.pubDate)
     <BackToBlogs />
   </div>
 
-  <header
-    class="mb-7 [animation:fadeUp_0.35s_ease_both] [animation-delay:0.05s]"
-  >
+  <header class="mb-7 [animation:fadeUp_0.35s_ease_both] [animation-delay:0.05s]">
     <h1 class="page-title mb-3.5">{post.data.title}</h1>
     <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
       <time
@@ -35,14 +33,14 @@ const formattedDate = formatFullDate(post.data.pubDate)
         {formattedDate}
       </time>
       <div class="flex flex-wrap gap-1.5">
-        {post.data.tags.map(tag => <span class="tag">{tag}</span>)}
+        {post.data.tags.map(tag => (
+          <span class="tag">{tag}</span>
+        ))}
       </div>
     </div>
   </header>
 
-  <article
-    class="card custom-md [animation:fadeUp_0.4s_ease_both] [animation-delay:0.1s]"
-  >
+  <article class="card custom-md [animation:fadeUp_0.4s_ease_both] [animation-delay:0.1s]">
     <Content />
   </article>
 

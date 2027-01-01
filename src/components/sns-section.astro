@@ -16,18 +16,16 @@ const links = [
 
 <section>
   <div class="-ml-2.5 flex flex-wrap">
-    {
-      links.map(({ href, label, icon }) => (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-ground"
-          aria-label={label}
-        >
-          <img src={icon.src} alt="" class="size-6" />
-        </a>
-      ))
-    }
+    {links.map(({ href, label, icon }) => (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-ground"
+        aria-label={label}
+      >
+        <img src={icon.src} alt="" class="size-6" />
+      </a>
+    ))}
   </div>
 </section>
