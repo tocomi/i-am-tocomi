@@ -8,27 +8,25 @@ import { years, postsByYear } from '@/features/post/posts'
   <h1 class="page-title">Blog</h1>
 
   <div class="card flex flex-col gap-8">
-    {
-      years.map(year => (
-        <section class="year-section">
-          <h2 class="mb-3.5 text-[15px] font-bold text-accent-text tabular-nums">
-            {year}
-          </h2>
-          <div>
-            {postsByYear[year].map(post => (
-              <BlogCard
-                href={post.external?.url ?? `/blog/${post.id}`}
-                title={post.title}
-                pubDate={post.pubDate}
-                tags={post.tags}
-                external={post.external}
-                excerpt={post.excerpt}
-              />
-            ))}
-          </div>
-        </section>
-      ))
-    }
+    {years.map(year => (
+      <section class="year-section">
+        <h2 class="mb-3.5 text-[15px] font-bold text-accent-text tabular-nums">
+          {year}
+        </h2>
+        <div>
+          {postsByYear[year].map(post => (
+            <BlogCard
+              href={post.external?.url ?? `/blog/${post.id}`}
+              title={post.title}
+              pubDate={post.pubDate}
+              tags={post.tags}
+              external={post.external}
+              excerpt={post.excerpt}
+            />
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 </Layout>
 

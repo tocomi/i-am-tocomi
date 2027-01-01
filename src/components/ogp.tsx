@@ -55,6 +55,7 @@ const Container = ({ children }: { children: ReactNode }) => (
       borderRadius: '16px',
       flexDirection: 'column',
       gap: '16px',
+      boxSizing: 'border-box',
       width: '1136px',
       height: '566px',
       padding: '32px',
@@ -76,6 +77,7 @@ const Title = ({ title }: { title: string }) => (
     <div
       style={{
         display: 'flex',
+        boxSizing: 'border-box',
         width: '100%',
         border: '4px solid black',
         borderRadius: '24px',
@@ -145,7 +147,7 @@ const Footer = () => (
           height: '100px',
         }}
       />
-      <p style={{ fontSize: '36px' }}>Kenta TSUNEMI / @tocomi</p>
+      <p style={{ fontSize: '36px', margin: 0 }}>Kenta TSUNEMI / @tocomi</p>
     </div>
     <div style={{ display: 'flex' }}>
       <img

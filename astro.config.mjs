@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config'
 import icon from 'astro-icon'
 import react from '@astrojs/react'
-import cloudflare from '@astrojs/cloudflare'
+import { unified } from '@astrojs/markdown-remark'
 
 import tailwindcss from '@tailwindcss/vite'
 
@@ -12,9 +12,6 @@ import rehypeExternalLinks from 'rehype-external-links'
 export default defineConfig({
   output: 'static',
   site: 'https://tocomi.net',
-  adapter: cloudflare({
-    imageService: 'compile',
-  }),
   vite: {
     plugins: [tailwindcss()],
     ssr: {
@@ -28,14 +25,16 @@ export default defineConfig({
   },
   integrations: [icon(), react()],
   markdown: {
-    rehypePlugins: [
-      [
-        rehypeExternalLinks,
-        {
-          target: '_blank',
-          rel: 'noopener noreferrer',
-        },
+    processor: unified({
+      rehypePlugins: [
+        [
+          rehypeExternalLinks,
+          {
+            target: '_blank',
+            rel: 'noopener noreferrer',
+          },
+        ],
       ],
-    ],
+    }),
   },
 })
